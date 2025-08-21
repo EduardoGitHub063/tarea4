@@ -1,0 +1,21 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/node:20.5
+    steps:
+      - checkout
+      - run:
+          name: Instalar dependencias
+          command: npm install
+      - run:
+          name: Construir aplicación Angular
+          command: npm run build
+      - run:
+          name: Ejecutar pruebas unitarias
+          command: npm test
+      - run:
+          name: Ejecutar Cypress
+          command: npx cypress run
+
